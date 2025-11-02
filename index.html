@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Point of Sale System">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="PA GERRYS MART">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏪</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cGF0aCBmaWxsPSIjMmMzZTUwIiBkPSJNMTQ4IDEyMGMwLTE3LjcgMTQuMy0zMiAzMi0zMnMzMiAxNC4zIDMyIDMyYzAgOC44LTMuNiAxNi43LTkuNCAyMi42bC0xMi4yIDEyLjJjLTIuOC0yLjgtNi42LTQuNC0xMC42LTQuNHMtNy44IDEuNi0xMC42IDQuNGwtMTIuMi0xMi4yYy01LjgtNS44LTkuNC0xMy44LTkuNC0yMi42IDAtMTcuNyAxNC4zLTMyIDMyLTMyMnMzMiAxNC4zIDMyIDMyYzAgOC44LTMuNiAxNi43LTkuNCAyMi42bDQuNiA0LjZjNS44IDUuOCAxNS4yIDUuOCAyMXMtNS44IDE1LjItNS44IDIxbC00LjYgNC42YzUuOCA1LjggMTMuOCA5LjQgMjIuNiA5LjQgMTcuNyAwIDMyLTE0LjMgMzItMzJ6TTE0OCAxMjBjMC04LjgtNy4yLTE2LTE2LTE2cy0xNiA3LjItMTYgMTYgNy4yIDE2IDE2IDE2IDE2LTcuMiAxNi0xNnoiLz48L3N2Zz4=">
+    
+    <title>PA GERRYS MART</title>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { 
+            --primary-color: #2c3e50; 
+            --secondary-color: #3498db; 
+            --accent-color: #e74c3c; 
+            --success-color: #27ae60; 
+            --light-color: #ecf0f1; 
+            --dark-color: #2c3e50; 
+            --gray-color: #95a5a6; 
+            --warning-color: #f39c12; 
+        } 
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        } 
+        
+        body { 
+            background-color: #f5f7fa; 
+            color: var(--dark-color); 
+            overflow-x: hidden; 
+        } 
+        
+        .container { 
+            display: flex; 
+            min-height: 100vh; 
+        } 
+        
+        .sidebar { 
+            width: 260px; 
+            background-color: var(--primary-color); 
+            color: white; 
+            padding: 20px 0; 
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1); 
+            position: fixed; 
+            height: 100vh; 
+            overflow-y: auto; 
+            z-index: 1000; 
+            transition: transform 0.3s ease; 
+        } 
+        
+        .sidebar.collapsed { 
+            transform: translateX(-100%); 
+        } 
+        
+        .logo { 
+            text-align: center; 
+            padding: 20px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            margin-bottom: 20px; 
+        } 
+        
+        .logo h1 { 
+            font-size: 1.8rem; 
+            margin-bottom: 5px; 
+        } 
+        
+        .logo p { 
+            color: var(--gray-color); 
+            font-size: 0.9rem; 
+        } 
+        
+        .nav-menu { 
+            list-style: none; 
+        } 
+        
+        .nav-item { 
+            margin-bottom: 5px; 
+        } 
+        
+        .nav-link { 
+            display: flex; 
+            align-items: center; 
+            padding: 12px 20px; 
+            color: white; 
+            text-decoration: none; 
+            transition: all 0.3s; 
+        } 
+        
+        .nav-link:hover, .nav-link.active { 
+            background-color: rgba(255,255,255,0.1); 
+            border-left: 3px solid var(--secondary-color); 
+        } 
+        
+        .nav-link i { 
+            margin-right: 10px; 
+            width: 20px; 
+            text-align: center; 
+        } 
+        
+        .main-content { 
+            flex: 1; 
+            padding: 20px; 
+            margin-left: 260px; 
+            overflow-y: auto; 
+            transition: margin-left 0.3s ease; 
+        } 
+        
+        .main-content.expanded { 
+            margin-left: 0; 
+        } 
+        
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 30px; 
+            padding-bottom: 15px; 
+            border-bottom: 1px solid #ddd; 
+        } 
+        
+        .header h2 { 
+            font-size: 1.8rem; 
+            color: var(--primary-color); 
+        } 
+        
+        .user-info { 
+            display: flex; 
+            align-items: center; 
+        } 
+        
+        .user-info .user-icon { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            background-color: var(--secondary-color); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-right: 10px; 
+            color: white; 
+        } 
+        
+        .user-info span { 
+            font-weight: 500; 
+        } 
+        
+        .user-role { 
+            background-color: var(--secondary-color); 
+            color: white; 
+            padding: 2px 8px; 
+            border-radius: 12px; 
+            font-size: 0.75rem; 
+            margin-left: 8px; 
+        } 
+        
+        .logout-btn { 
+            background: var(--accent-color); 
+            color: white; 
+            border: none; 
+            padding: 8px 15px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin-left: 15px; 
+            transition: background 0.3s; 
+        } 
+        
+        .logout-btn:hover { 
+            background: #c0392b; 
+        } 
+        
+        .mobile-menu-btn { 
+            display: none; 
+            background: var(--primary-color); 
+            color: white; 
+            border: none; 
+            padding: 10px 15px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 1.2rem; 
+            position: fixed; 
+            top: 20px; 
+            left: 20px; 
+            z-index: 1001; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+        } 
+        
+        .pos-container { 
+            display: grid; 
+            grid-template-columns: 1fr 400px; 
+            gap: 20px; 
+        } 
+        
+        .products-section { 
+            background: white; 
+            border-radius: 8px; 
+            padding: 20px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        } 
+        
+        .section-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px; 
+        } 
+        
+        .section-header h3 { 
+            font-size: 1.3rem; 
+            color: var(--dark-color); 
+        } 
+        
+        .search-bar { 
+            display: flex; 
+            margin-bottom: 20px; 
+        } 
+        
+        .search-bar input { 
+            flex: 1; 
+            padding: 12px 15px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px 0 0 4px; 
+            font-size: 1rem; 
+        } 
+        
+        .search-bar button { 
+            background: var(--secondary-color); 
+            color: white; 
+            border: none; 
+            padding: 0 15px; 
+            border-radius: 0 4px 4px 0; 
+            cursor: pointer; 
+        } 
+        
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
+            gap: 15px; 
+        } 
+        
+        .product-card { 
+            border: 1px solid #eee; 
+            border-radius: 8px; 
+            padding: 15px; 
+            text-align: center; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+        } 
+        
+        .product-card:hover { 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            transform: translateY(-3px); 
+        } 
+        
+        .product-card .product-img { 
+            height: 80px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-bottom: 10px; 
+            background-color: #f9f9f9; 
+            border-radius: 4px; 
+        } 
+        
+        .product-card .product-img i { 
+            font-size: 2.5rem; 
+            color: var(--secondary-color); 
+        } 
+        
+        .product-card h4 { 
+            font-size: 0.9rem; 
+            margin-bottom: 5px; 
+        } 
+        
+        .product-card .price { 
+            font-weight: 700; 
+            color: var(--accent-color); 
+        } 
+        
+        .product-card .stock { 
+            font-size: 0.8rem; 
+            color: var(--gray-color); 
+        } 
+        
+        .product-card .expiry-warning { 
+            font-size: 0.75rem; 
+            color: var(--warning-color); 
+            margin-top: 5px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        } 
+        
+        .product-card .expiry-warning i { 
+            margin-right: 4px; 
+        } 
+        
+        .cart-section { 
+            background: white; 
+            border-radius: 8px; 
+            padding: 20px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            height: fit-content; 
+        } 
+        
+        .cart-items { 
+            margin-bottom: 20px; 
+            max-height: 400px; 
+            overflow-y: auto; 
+        } 
+        
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 12px 0; 
+            border-bottom: 1px solid #eee; 
+        } 
+        
+        .cart-item:last-child { 
+            border-bottom: none; 
+        } 
+        
+        .cart-item-info { 
+            flex: 1; 
+        } 
+        
+        .cart-item-name { 
+            font-weight: 500; 
+        } 
+        
+        .cart-item-price { 
+            color: var(--gray-color); 
+            font-size: 0.9rem; 
+        } 
+        
+        .cart-item-qty { 
+            display: flex; 
+            align-items: center; 
+            margin-top: 5px; 
+        } 
+        
+        .cart-item-qty button { 
+            background: #f0f0f0; 
+            border: none; 
+            width: 24px; 
+            height: 24px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+        } 
+        
+        .cart-item-qty input { 
+            width: 40px; 
+            text-align: center; 
+            border: 1px solid #eee; 
+            margin: 0 5px; 
+        } 
+        
+        .cart-item-total { 
+            font-weight: 700; 
+            color: var(--dark-color); 
+        } 
+        
+        .cart-summary { 
+            border-top: 1px solid #eee; 
+            padding-top: 15px; 
+            margin-top: 15px; 
+        } 
+        
+        .summary-row { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 10px; 
+        } 
+        
+        .summary-row.total { 
+            font-weight: 700; 
+            font-size: 1.1rem; 
+            color: var(--dark-color); 
+            border-top: 1px solid #eee; 
+            padding-top: 10px; 
+        } 
+        
+        .cart-actions { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px; 
+            margin-top: 20px; 
+        } 
+        
+        .btn { 
+            padding: 12px 15px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-weight: 500; 
+            text-align: center; 
+            transition: all 0.3s; 
+            position: relative; 
+            overflow: hidden; 
+        } 
+        
+        .btn-primary { 
+            background: var(--secondary-color); 
+            color: white; 
+        } 
+        
+        .btn-primary:hover { 
+            background: #2980b9; 
+        } 
+        
+        .btn-success { 
+            background: var(--success-color); 
+            color: white; 
+        } 
+        
+        .btn-success:hover { 
+            background: #229954; 
+        } 
+        
+        .btn-danger { 
+            background: var(--accent-color); 
+            color: white; 
+        } 
+        
+        .btn-danger:hover { 
+            background: #c0392b; 
+        } 
+        
+        .btn-outline { 
+            background: transparent; 
+            border: 1px solid var(--gray-color); 
+            color: var(--dark-color); 
+        } 
+        
+        .btn-outline:hover { 
+            background: #f0f0f0; 
+        } 
+        
+        .btn:disabled { 
+            opacity: 0.6; 
+            cursor: not-allowed; 
+        } 
+        
+        .btn.loading::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: auto;
+            border: 2px solid transparent;
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            border-radius: 8px;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        .inventory-container { 
+            background: white; 
+            border-radius: 8px; 
+            padding: 20px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            position: relative;
+        } 
+        
+        .inventory-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px; 
+        } 
+        
+        .inventory-value { 
+            background: #f8f9fa; 
+            border-radius: 8px; 
+            padding: 15px; 
+            margin-bottom: 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        } 
+        
+        .inventory-value h3 { 
+            margin: 0; 
+            color: var(--dark-color); 
+        } 
+        
+        .inventory-value .value { 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            color: var(--success-color); 
+        } 
+        
+        .inventory-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+        } 
+        
+        .inventory-table th, .inventory-table td { 
+            padding: 12px 15px; 
+            text-align: left; 
+            border-bottom: 1px solid #eee; 
+        } 
+        
+        .inventory-table th { 
+            background-color: #f8f9fa; 
+            font-weight: 600; 
+            color: var(--dark-color); 
+        } 
+        
+        .inventory-table tr:hover { 
+            background-color: #f8f9fa; 
+        } 
+        
+        .inventory-table tr.expiring-soon { 
+            background-color: #fff8e1; 
+        } 
+        
+        .inventory-table tr.expired { 
+            background-color: #ffebee; 
+        } 
+        
+        .stock-badge { 
+            padding: 4px 8px; 
+            border-radius: 12px; 
+            font-size: 0.8rem; 
+            font-weight: 500; 
+        } 
+        
+        .stock-high { 
+            background-color: #d4edda; 
+            color: #155724; 
+        } 
+        
+        .stock-medium { 
+            background-color: #fff3cd; 
+            color: #856404; 
+        } 
+        
+        .stock-low { 
+            background-color: #f8d7da; 
+            color: #721c24; 
+        } 
+        
+        .expiry-badge { 
+            padding: 4px 8px; 
+            border-radius: 12px; 
+            font-size: 0.8rem; 
+            font-weight: 500; 
+        } 
+        
+        .expiry-good { 
+            background-color: #d4edda; 
+            color: #155724; 
+        } 
+        
+        .expiry-warning { 
+            background-color: #fff3cd; 
+            color: #856404; 
+        } 
+        
+        .expiry-expired { 
+            background-color: #f8d7da; 
+            color: #721c24; 
+        } 
+        
+        .action-buttons { 
+            display: flex; 
+            gap: 5px; 
+        } 
+        
+        .action-buttons button { 
+            padding: 5px 8px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            color: white; 
+        } 
+        
+        .btn-edit { 
+            background: var(--secondary-color); 
+        } 
+        
+        .btn-delete { 
+            background: var(--accent-color); 
+        } 
+        
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.5); 
+            z-index: 1000; 
+            align-items: center; 
+            justify-content: center; 
+        } 
+        
+        .modal.active { 
+            display: flex; 
+        } 
+        
+        .modal-content { 
+            background: white; 
+            border-radius: 8px; 
+            width: 90%; 
+            max-width: 500px; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+            position: relative;
+        } 
+        
+        .modal-header { 
+            padding: 15px 20px; 
+            border-bottom: 1px solid #eee; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        } 
+        
+        .modal-header h3 { 
+            margin: 0; 
+            color: var(--dark-color); 
+        } 
+        
+        .modal-close { 
+            background: none; 
+            border: none; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            color: var(--gray-color); 
+        } 
+        
+        .modal-body { 
+            padding: 20px; 
+        } 
+        
+        .form-group { 
+            margin-bottom: 15px; 
+        } 
+        
+        .form-group label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: 500; 
+        } 
+        
+        .form-group input, .form-group select { 
+            width: 100%; 
+            padding: 10px 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            font-size: 1rem; 
+        } 
+        
+        .modal-footer { 
+            padding: 15px 20px; 
+            border-top: 1px solid #eee; 
+            display: flex; 
+            justify-content: flex-end; 
+            gap: 10px; 
+        } 
+        
+        .receipt { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            max-width: 400px; 
+            margin: 0 auto; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            font-family: 'Courier New', monospace; 
+        } 
+        
+        .receipt-header { 
+            text-align: center; 
+            margin-bottom: 20px; 
+            border-bottom: 1px dashed #ccc; 
+            padding-bottom: 10px; 
+        } 
+        
+        .receipt-header h2 { 
+            margin-bottom: 5px; 
+        } 
+        
+        .receipt-header p { 
+            margin: 2px 0; 
+            font-size: 0.9rem; 
+        } 
+        
+        .receipt-items { 
+            margin-bottom: 20px; 
+        } 
+        
+        .receipt-item { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 8px; 
+        } 
+        
+        .receipt-footer { 
+            border-top: 1px dashed #ccc; 
+            padding-top: 10px; 
+        } 
+        
+        .receipt-total { 
+            display: flex; 
+            justify-content: space-between; 
+            font-weight: 700; 
+            margin-bottom: 5px; 
+        } 
+        
+        .receipt-actions { 
+            margin-top: 20px; 
+            display: flex; 
+            gap: 10px; 
+        } 
+        
+        .notification { 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            padding: 15px 20px; 
+            border-radius: 4px; 
+            color: white; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+            z-index: 2000; 
+            display: flex; 
+            align-items: center; 
+            transform: translateX(150%); 
+            transition: transform 0.3s ease-out; 
+        } 
+        
+        .notification.show { 
+            transform: translateX(0); 
+        } 
+        
+        .notification.success { 
+            background: var(--success-color); 
+        } 
+        
+        .notification.error { 
+            background: var(--accent-color); 
+        } 
+        
+        .notification.warning { 
+            background: var(--warning-color); 
+        } 
+        
+        .notification.info { 
+            background: var(--secondary-color); 
+        } 
+        
+        .notification i { 
+            margin-right: 10px; 
+            font-size: 1.2rem; 
+        } 
+        
+        .empty-state { 
+            text-align: center; 
+            padding: 40px; 
+            color: var(--gray-color); 
+        } 
+        
+        .empty-state i { 
+            font-size: 3rem; 
+            margin-bottom: 15px; 
+            color: #ddd; 
+        } 
+        
+        .empty-state h3 { 
+            margin-bottom: 10px; 
+        } 
+        
+        /* Login Form Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .login-form {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .form-checkbox input {
+            margin-right: 8px;
+        }
+        
+        .form-checkbox label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .login-footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .login-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            z-index: 10;
+        }
+        
+        .login-loading .loading-spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        .test-account-info {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .test-account-info h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .test-account-info p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        .test-account-info .credentials {
+            font-family: monospace;
+            background-color: #e9ecef;
+            padding: 5px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        @media (max-width: 992px) { 
+            .pos-container { 
+                grid-template-columns: 1fr; 
+            } 
+            .cart-section { 
+                order: -1; 
+            } 
+        } 
+        
+        @media (max-width: 768px) { 
+            .mobile-menu-btn { 
+                display: block; 
+            } 
+            .sidebar { 
+                transform: translateX(-100%); 
+            } 
+            .sidebar.active { 
+                transform: translateX(0); 
+            } 
+            .main-content { 
+                margin-left: 0; 
+            } 
+        } 
+        
+        @media (max-width: 576px) { 
+            .products-grid { 
+                grid-template-columns: repeat(2, 1fr); 
+            } 
+            .cart-actions { 
+                grid-template-columns: 1fr; 
+            } 
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Container -->
+    <div id="login-container" class="login-container">
+        <div class="login-form">
+            <div class="login-loading" id="login-loading" style="display: none;">
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="login-logo">
+                <i class="fas fa-store"></i>
+            </div>
+            <div class="login-header">
+                <h2>PA GERRYS MART</h2>
+                <p>Sign in to access your store management system</p>
+            </div>
+            
+            <div class="test-account-info">
+                <h4>Test Account</h4>
+                <p>Email: <span class="credentials">test@pagerrysmart.com</span></p>
+                <p>Password: <span class="credentials">test123456</span></p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="email" id="login-email" class="form-input" placeholder="Email Address" required>
+                    <div id="email-error" class="error-message">Please enter a valid email address</div>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-password" class="form-input" placeholder="Password" required>
+                    <div id="password-error" class="error-message">Please enter your password</div>
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-primary" id="login-btn">Sign In</button>
+            </form>
+            <div class="login-footer">
+                <a href="#" id="forgot-password-link">Forgot Password?</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Forgot Password Modal -->
+    <div id="forgot-password-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reset Password</h3>
+                <button class="modal-close" id="close-forgot-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter your email address and we'll send you a link to reset your password.</p>
+                <form id="forgot-form">
+                    <div class="form-group">
+                        <label for="forgot-email">Email Address</label>
+                        <input type="email" class="form-input" id="forgot-email" placeholder="Enter your email" required>
+                        <div id="forgot-email-error" class="error-message">Please enter a valid email address</div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-forgot">Cancel</button>
+                <button class="btn btn-primary" id="send-reset-btn">Send Reset Link</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Application (hidden until login) -->
+    <div id="app-container" class="container" style="display: none;">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar">
+            <div class="logo">
+                <h1 id="sidebar-store-name">PA GERRYS MART</h1>
+                <p>Point of Sale</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="pos">
+                        <i class="fas fa-cash-register"></i>
+                        <span>Point of Sale</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="inventory">
+                        <i class="fas fa-boxes"></i>
+                        <span>Inventory</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="sales-tracker">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Sales Tracker</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="expenses">
+                        <i class="fas fa-receipt"></i>
+                        <span>Expenses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="analysis">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Analysis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h2 id="page-title">Dashboard</h2>
+                <div class="user-info">
+                    <div class="user-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="current-user">Store Manager</span>
+                    <span id="user-role" class="user-role">Admin</span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+            </div>
+            
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page-content">
+                <div class="empty-state">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Welcome to PA GERRYS MART</h3>
+                    <p>Your Point of Sale System is ready to use. Navigate through the menu to manage your inventory, sales, and expenses.</p>
+                </div>
+            </div>
+            
+            <!-- POS Page -->
+            <div id="pos-page" class="page-content" style="display: none;">
+                <div class="pos-container">
+                    <div class="products-section">
+                        <div class="section-header">
+                            <h3>Products</h3>
+                            <button class="btn btn-primary" id="add-product-btn">
+                                <i class="fas fa-plus"></i> Add Product
+                            </button>
+                        </div>
+                        
+                        <div class="search-bar">
+                            <input type="text" id="product-search" placeholder="Search products or scan barcode...">
+                            <button id="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                        
+                        <div class="products-grid" id="products-grid">
+                            <div class="empty-state">
+                                <i class="fas fa-box-open"></i>
+                                <h3>No Products Added Yet</h3>
+                                <p>Click "Add Product" to start adding your inventory</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-section">
+                        <h3>Current Sale</h3>
+                        
+                        <div class="cart-items" id="cart-items">
+                            <p style="text-align: center; color: #999; padding: 20px;">No items in cart</p>
+                        </div>
+                        
+                        <div class="cart-summary">
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="total">₦0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-actions">
+                            <button class="btn btn-outline" id="clear-cart-btn">Clear</button>
+                            <button class="btn btn-success" id="complete-sale-btn">Complete Sale</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Inventory Page -->
+            <div id="inventory-page" class="page-content" style="display: none;">
+                <div class="inventory-container">
+                    <div class="loading-overlay" id="inventory-loading" style="display: none;">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <div class="inventory-header">
+                        <h3>Inventory Management</h3>
+                        <button class="btn btn-primary" id="add-inventory-btn">
+                            <i class="fas fa-plus"></i> Add New Product
+                        </button>
+                    </div>
+                    
+                    <div class="inventory-value">
+                        <h3>Total Inventory Value</h3>
+                        <div class="value" id="inventory-total-value">₦0.00</div>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="inventory-search" placeholder="Search inventory...">
+                        <button id="inventory-search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="inventory-table-container">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Expiry Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table-body">
+                                <tr>
+                                    <td colspan="9" style="text-align: center;">No products in inventory</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sales Tracker Page -->
+            <div id="sales-tracker-page" class="page-content" style="display: none;">
+                <div class="inventory-container">
+                    <div class="loading-overlay" id="sales-tracker-loading" style="display: none;">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <div class="inventory-header">
+                        <h3>Sales Tracker</h3>
+                        <div>
+                            <button class="btn btn-primary" id="export-sales-btn">
+                                <i class="fas fa-download"></i> Export Sales
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="empty-state">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Sales Analytics</h3>
+                        <p>Track your sales performance over time. Start making sales to see analytics here.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Expenses Page -->
+            <div id="expenses-page" class="page-content" style="display: none;">
+                <div class="inventory-container">
+                    <div class="loading-overlay" id="expenses-loading" style="display: none;">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <div class="inventory-header">
+                        <h3>Expenses Tracker</h3>
+                        <div>
+                            <button class="btn btn-primary" id="export-expenses-btn">
+                                <i class="fas fa-download"></i> Export Expenses
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="empty-state">
+                        <i class="fas fa-receipt"></i>
+                        <h3>Expense Management</h3>
+                        <p>Track and manage your business expenses. Add expenses to see them here.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analysis Page -->
+            <div id="analysis-page" class="page-content" style="display: none;">
+                <div class="inventory-container">
+                    <div class="loading-overlay" id="analysis-loading" style="display: none;">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <div class="inventory-header">
+                        <h3>Inventory Analysis</h3>
+                        <button class="btn btn-primary" id="run-analysis-btn">
+                            <i class="fas fa-play"></i> Run Analysis
+                        </button>
+                    </div>
+                    
+                    <div class="empty-state">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Inventory Analysis</h3>
+                        <p>Analyze your inventory data to identify trends, issues, and opportunities.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Page -->
+            <div id="settings-page" class="page-content" style="display: none;">
+                <div class="inventory-container">
+                    <div class="loading-overlay" id="settings-loading" style="display: none;">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <div class="inventory-header">
+                        <h3>System Settings</h3>
+                    </div>
+                    
+                    <div class="empty-state">
+                        <i class="fas fa-cog"></i>
+                        <h3>System Configuration</h3>
+                        <p>Configure your store settings, user preferences, and system options.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="modal">
+        <div class="modal-content">
+            <div class="loading-overlay" id="product-modal-loading" style="display: none;">
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Product</h3>
+                <button class="modal-close" id="close-add-product-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-product-form">
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input type="text" class="form-input" id="product-name" placeholder="Enter product name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Price</label>
+                        <input type="number" class="form-input" id="product-price" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-stock">Stock Quantity</label>
+                        <input type="number" class="form-input" id="product-stock" placeholder="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-expiry">Expiry Date</label>
+                        <input type="date" class="form-input" id="product-expiry">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select class="form-select" id="product-category" required>
+                            <option value="">Select Category</option>
+                            <option value="food">Food</option>
+                            <option value="beverages">Beverages</option>
+                            <option value="household">Household</option>
+                            <option value="personal-care">Personal Care</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-add-product">Cancel</button>
+                <button class="btn btn-primary" id="save-product">Add Product</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message">Operation completed successfully!</span>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Initialize Firebase with your configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBNs0xDtFR97iFgDQlxn8ueLxFJA4L60Gc",
+            authDomain: "point-of-sale-2cc64.firebaseapp.com",
+            databaseURL: "https://point-of-sale-2cc64-default-rtdb.firebaseio.com",
+            projectId: "point-of-sale-2cc64",
+            storageBucket: "point-of-sale-2cc64.firebasestorage.app",
+            messagingSenderId: "365581311369",
+            appId: "1:365581311369:web:688fb59bffae277a6ed558",
+            measurementId: "G-VGS89T5DSF"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Enable offline persistence
+        db.enablePersistence()
+            .then(() => {
+                console.log("Firestore persistence enabled");
+            })
+            .catch((err) => {
+                if (err.code === 'failed-precondition') {
+                    console.warn('Firestore persistence disabled because multiple tabs are open');
+                } else if (err.code === 'unimplemented') {
+                    console.warn('Firestore persistence is not available in this browser');
+                }
+            });
+
+        // Initialize data structures
+        let inventory = [];
+        let cart = [];
+        let salesData = {
+            today: { itemsSold: 0, revenue: 0, transactions: 0, avgTransaction: 0 },
+            week: { itemsSold: 0, revenue: 0, transactions: 0, avgTransaction: 0 },
+            month: { itemsSold: 0, revenue: 0, transactions: 0, avgTransaction: 0 },
+            year: { itemsSold: 0, revenue: 0, transactions: 0, avgTransaction: 0 },
+            topItems: {}
+        };
+        let expenses = [];
+        let analysisAlerts = [];
+        let currentPage = 'dashboard';
+        let currentUser = null;
+        let settings = {
+            storeName: "PA GERRYS MART",
+            storeAddress: "",
+            storePhone: "",
+            storeEmail: "",
+            accountName: "",
+            accountNumber: "",
+            bankName: "",
+            accountType: "savings",
+            currency: "₦",
+            lowStockThreshold: 10,
+            expiryWarningDays: 30,
+            discrepancyThreshold: 10,
+            highValueThreshold: 5000,
+            enableNotifications: true,
+            enableAutoBackup: true
+        };
+
+        // Local storage keys
+        const STORAGE_KEYS = {
+            INVENTORY: 'pos_inventory',
+            SALES_DATA: 'pos_sales_data',
+            EXPENSES: 'pos_expenses',
+            ANALYSIS_ALERTS: 'pos_analysis_alerts',
+            SETTINGS: 'pos_settings',
+            CURRENT_USER: 'pos_current_user'
+        };
+
+        // Load data from localStorage
+        function loadFromLocalStorage() {
+            try {
+                const savedInventory = localStorage.getItem(STORAGE_KEYS.INVENTORY);
+                if (savedInventory) {
+                    inventory = JSON.parse(savedInventory);
+                }
+
+                const savedSalesData = localStorage.getItem(STORAGE_KEYS.SALES_DATA);
+                if (savedSalesData) {
+                    salesData = JSON.parse(savedSalesData);
+                }
+
+                const savedExpenses = localStorage.getItem(STORAGE_KEYS.EXPENSES);
+                if (savedExpenses) {
+                    expenses = JSON.parse(savedExpenses);
+                }
+
+                const savedAnalysisAlerts = localStorage.getItem(STORAGE_KEYS.ANALYSIS_ALERTS);
+                if (savedAnalysisAlerts) {
+                    analysisAlerts = JSON.parse(savedAnalysisAlerts);
+                }
+
+                const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                if (savedSettings) {
+                    settings = JSON.parse(savedSettings);
+                }
+
+                const savedCurrentUser = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+                if (savedCurrentUser) {
+                    currentUser = JSON.parse(savedCurrentUser);
+                }
+            } catch (e) {
+                console.error('Error loading data from localStorage:', e);
+            }
+        }
+
+        // Save data to localStorage
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.INVENTORY, JSON.stringify(inventory));
+                localStorage.setItem(STORAGE_KEYS.SALES_DATA, JSON.stringify(salesData));
+                localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expenses));
+                localStorage.setItem(STORAGE_KEYS.ANALYSIS_ALERTS, JSON.stringify(analysisAlerts));
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+                
+                if (currentUser) {
+                    localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+                }
+            } catch (e) {
+                console.error('Error saving data to localStorage:', e);
+            }
+        }
+
+        // Listen for authentication state changes
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('current-user').textContent = user.displayName || 'Store Manager';
+                
+                // Hide login form and show app
+                document.getElementById('login-container').style.display = 'none';
+                document.getElementById('app-container').style.display = 'flex';
+                
+                loadDataFromFirestore();
+                initializeApp();
+            } else {
+                currentUser = null;
+                // Show login form and hide app
+                document.getElementById('login-container').style.display = 'flex';
+                document.getElementById('app-container').style.display = 'none';
+            }
+        });
+
+        // Load data from Firestore and local storage
+        function loadDataFromFirestore() {
+            // First load from local storage for immediate access
+            loadFromLocalStorage();
+            
+            // Then try to load from Firestore
+            db.collection('inventory').get()
+                .then((querySnapshot) => {
+                    inventory = [];
+                    querySnapshot.forEach((doc) => {
+                        inventory.push({ id: doc.id, ...doc.data() });
+                    });
+                    saveToLocalStorage();
+                    loadProducts();
+                })
+                .catch((error) => {
+                    console.error('Error loading inventory:', error);
+                    showNotification('Error loading inventory. Using cached data.', 'warning');
+                });
+            
+            db.collection('salesData').doc('salesData').get()
+                .then((doc) => {
+                    if (doc.exists) {
+                        salesData = doc.data();
+                        saveToLocalStorage();
+                    }
+                })
+                .catch((error) => {
+                    console.error('Error loading sales data:', error);
+                    showNotification('Error loading sales data. Using cached data.', 'warning');
+                });
+            
+            db.collection('expenses').get()
+                .then((querySnapshot) => {
+                    expenses = [];
+                    querySnapshot.forEach((doc) => {
+                        expenses.push({ id: doc.id, ...doc.data() });
+                    });
+                    saveToLocalStorage();
+                })
+                .catch((error) => {
+                    console.error('Error loading expenses:', error);
+                    showNotification('Error loading expenses. Using cached data.', 'warning');
+                });
+            
+            db.collection('analysisAlerts').get()
+                .then((querySnapshot) => {
+                    analysisAlerts = [];
+                    querySnapshot.forEach((doc) => {
+                        analysisAlerts.push({ id: doc.id, ...doc.data() });
+                    });
+                    saveToLocalStorage();
+                })
+                .catch((error) => {
+                    console.error('Error loading analysis alerts:', error);
+                    showNotification('Error loading analysis alerts. Using cached data.', 'warning');
+                });
+            
+            db.collection('settings').doc('settings').get()
+                .then((doc) => {
+                    if (doc.exists) {
+                        settings = doc.data();
+                        saveToLocalStorage();
+                    }
+                })
+                .catch((error) => {
+                    console.error('Error loading settings:', error);
+                    showNotification('Error loading settings. Using cached data.', 'warning');
+                });
+        }
+
+        // Initialize the app
+        function initializeApp() {
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Update dashboard
+            updateDashboard();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                loginUser();
+            });
+            
+            // Forgot password link
+            document.getElementById('forgot-password-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('forgot-password-modal').classList.add('active');
+            });
+            
+            // Forgot password modal
+            document.getElementById('close-forgot-modal').addEventListener('click', function() {
+                document.getElementById('forgot-password-modal').classList.remove('active');
+            });
+            
+            document.getElementById('cancel-forgot').addEventListener('click', function() {
+                document.getElementById('forgot-password-modal').classList.remove('active');
+            });
+            
+            document.getElementById('send-reset-btn').addEventListener('click', function() {
+                resetPassword();
+            });
+            
+            // Navigation tabs
+            document.querySelectorAll('.nav-link').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const section = this.getAttribute('data-page');
+                    switchSection(section);
+                });
+            });
+
+            // POS search
+            document.getElementById('product-search').addEventListener('input', function() {
+                searchProducts(this.value);
+            });
+
+            // Inventory search
+            document.getElementById('inventory-search').addEventListener('input', function() {
+                filterInventory(this.value);
+            });
+
+            // Add product buttons
+            document.getElementById('add-product-btn').addEventListener('click', function() {
+                document.getElementById('add-product-modal').classList.add('active');
+            });
+
+            document.getElementById('add-inventory-btn').addEventListener('click', function() {
+                document.getElementById('add-product-modal').classList.add('active');
+            });
+
+            // Modal close buttons
+            document.getElementById('close-add-product-modal').addEventListener('click', function() {
+                document.getElementById('add-product-modal').classList.remove('active');
+            });
+
+            document.getElementById('cancel-add-product').addEventListener('click', function() {
+                document.getElementById('add-product-modal').classList.remove('active');
+            });
+
+            // Save product
+            document.getElementById('save-product').addEventListener('click', function() {
+                addProduct();
+            });
+
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('active');
+            });
+
+            // Logout button
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    auth.signOut().then(() => {
+                        showNotification('Logged out successfully', 'success');
+                    }).catch(error => {
+                        console.error('Logout error:', error);
+                        showNotification('Error logging out', 'error');
+                    });
+                }
+            });
+        }
+
+        // Login user
+        function loginUser() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+            
+            // Reset error messages
+            document.getElementById('email-error').classList.remove('show');
+            document.getElementById('password-error').classList.remove('show');
+            
+            // Validate form
+            let isValid = true;
+            
+            if (!email) {
+                document.getElementById('email-error').classList.add('show');
+                isValid = false;
+            }
+            
+            if (!password) {
+                document.getElementById('password-error').classList.add('show');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Show loading
+            document.getElementById('login-loading').style.display = 'flex';
+            
+            // Set persistence based on remember me checkbox
+            const persistence = rememberMe ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION;
+            
+            auth.setPersistence(persistence)
+                .then(() => {
+                    return auth.signInWithEmailAndPassword(email, password);
+                })
+                .then((userCredential) => {
+                    // Signed in
+                    const user = userCredential.user;
+                    
+                    // Update display name if available
+                    if (user.displayName) {
+                        document.getElementById('current-user').textContent = user.displayName;
+                    }
+                    
+                    // Hide loading
+                    document.getElementById('login-loading').style.display = 'none';
+                    
+                    showNotification('Login successful', 'success');
+                })
+                .catch((error) => {
+                    // Hide loading
+                    document.getElementById('login-loading').style.display = 'none';
+                    
+                    // Handle errors
+                    let errorMessage = 'Login failed. Please try again.';
+                    
+                    if (error.code === 'auth/user-not-found') {
+                        errorMessage = 'No account found with this email address.';
+                        document.getElementById('email-error').textContent = errorMessage;
+                        document.getElementById('email-error').classList.add('show');
+                    } else if (error.code === 'auth/wrong-password') {
+                        errorMessage = 'Incorrect password. Please try again.';
+                        document.getElementById('password-error').textContent = errorMessage;
+                        document.getElementById('password-error').classList.add('show');
+                    } else if (error.code === 'auth/too-many-requests') {
+                        errorMessage = 'Too many failed login attempts. Please try again later.';
+                    } else if (error.code === 'auth/network-request-failed') {
+                        errorMessage = 'Network error. Please check your connection and try again.';
+                    }
+                    
+                    showNotification(errorMessage, 'error');
+                });
+        }
+
+        // Reset password
+        function resetPassword() {
+            const email = document.getElementById('forgot-email').value;
+            
+            // Reset error message
+            document.getElementById('forgot-email-error').classList.remove('show');
+            
+            // Validate form
+            if (!email) {
+                document.getElementById('forgot-email-error').classList.add('show');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('forgot-password-modal').querySelector('.loading-overlay').style.display = 'flex';
+            
+            // Send password reset email
+            auth.sendPasswordResetEmail(email)
+                .then(() => {
+                    // Hide loading
+                    document.getElementById('forgot-password-modal').querySelector('.loading-overlay').style.display = 'none';
+                    
+                    // Close modal
+                    document.getElementById('forgot-password-modal').classList.remove('active');
+                    
+                    // Reset form
+                    document.getElementById('forgot-form').reset();
+                    
+                    showNotification('Password reset email sent', 'success');
+                })
+                .catch((error) => {
+                    // Hide loading
+                    document.getElementById('forgot-password-modal').querySelector('.loading-overlay').style.display = 'none';
+                    
+                    // Handle errors
+                    let errorMessage = 'Failed to send password reset email.';
+                    
+                    if (error.code === 'auth/user-not-found') {
+                        errorMessage = 'No account found with this email address.';
+                        document.getElementById('forgot-email-error').textContent = errorMessage;
+                        document.getElementById('forgot-email-error').classList.add('show');
+                    } else if (error.code === 'auth/network-request-failed') {
+                        errorMessage = 'Network error. Please check your connection and try again.';
+                    }
+                    
+                    showNotification(errorMessage, 'error');
+                });
+        }
+
+        // Switch between sections
+        function switchSection(section) {
+            document.querySelectorAll('.page-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            document.getElementById(`${section}-page`).style.display = 'block';
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`.nav-link[data-page="${section}"]`).classList.add('active');
+            
+            currentPage = section;
+            
+            // Update section-specific data
+            if (section === 'dashboard') {
+                updateDashboard();
+            } else if (section === 'inventory') {
+                updateInventoryTable();
+            }
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            // Update store name in sidebar if available
+            if (settings.storeName) {
+                document.getElementById('sidebar-store-name').textContent = settings.storeName;
+            }
+        }
+
+        // Load products
+        function loadProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            
+            if (inventory.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-box-open"></i>
+                        <h3>No Products Added Yet</h3>
+                        <p>Click "Add Product" to start adding your inventory</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            productsGrid.innerHTML = '';
+            
+            inventory.forEach(item => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Check expiry status
+                const today = new Date();
+                const expiryDate = new Date(item.expiryDate);
+                const daysUntilExpiry = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+                
+                let expiryWarning = '';
+                if (daysUntilExpiry < 0) {
+                    expiryWarning = `<div class="expiry-warning"><i class="fas fa-exclamation-triangle"></i> Expired</div>`;
+                } else if (daysUntilExpiry <= settings.expiryWarningDays) {
+                    expiryWarning = `<div class="expiry-warning"><i class="fas fa-clock"></i> Expires in ${daysUntilExpiry} days</div>`;
+                }
+                
+                // Check stock status
+                let stockClass = 'stock-high';
+                if (item.stock <= 0) {
+                    stockClass = 'stock-low';
+                } else if (item.stock <= settings.lowStockThreshold) {
+                    stockClass = 'stock-medium';
+                }
+                
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h4>${item.name}</h4>
+                    <div class="price">${settings.currency}${item.price.toFixed(2)}</div>
+                    <div class="stock ${stockClass}">Stock: ${item.stock}</div>
+                    ${expiryWarning}
+                `;
+                
+                productCard.addEventListener('click', function() {
+                    addToCart(item);
+                });
+                
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Update inventory table
+        function updateInventoryTable() {
+            const inventoryTableBody = document.getElementById('inventory-table-body');
+            
+            if (inventory.length === 0) {
+                inventoryTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center;">No products in inventory</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            inventoryTableBody.innerHTML = '';
+            
+            inventory.forEach(item => {
+                const row = document.createElement('tr');
+                const status = getProductStatus(item);
+                let statusClass = '';
+                let statusText = '';
+                
+                if (status === 'in-stock') {
+                    statusClass = 'stock-high';
+                    statusText = 'In Stock';
+                } else if (status === 'low-stock') {
+                    statusClass = 'stock-medium';
+                    statusText = 'Low Stock';
+                } else if (status === 'out-of-stock') {
+                    statusClass = 'stock-low';
+                    statusText = 'Out of Stock';
+                } else if (status === 'expired') {
+                    statusClass = 'expiry-expired';
+                    statusText = 'Expired';
+                } else if (status === 'expiring-soon') {
+                    statusClass = 'expiry-warning';
+                    statusText = 'Expiring Soon';
+                }
+                
+                row.innerHTML = `
+                    <td>${item.id}</td>
+                    <td>${item.name}</td>
+                    <td>${item.category}</td>
+                    <td>${settings.currency}${item.price.toFixed(2)}</td>
+                    <td>${item.stock}</td>
+                    <td>${formatDate(new Date(item.expiryDate))}</td>
+                    <td>
+                        <span class="stock-badge ${statusClass}">${statusText}</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-edit" onclick="editProduct(${item.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-delete" onclick="deleteProduct(${item.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                inventoryTableBody.appendChild(row);
+            });
+            
+            // Calculate total inventory value
+            const totalValue = inventory.reduce((total, item) => total + (item.price * item.stock), 0);
+            document.getElementById('inventory-total-value').textContent = `${settings.currency}${totalValue.toFixed(2)}`;
+        }
+
+        // Search products
+        function searchProducts(searchTerm) {
+            const productsGrid = document.getElementById('products-grid');
+            
+            if (searchTerm.trim() === '') {
+                loadProducts();
+                return;
+            }
+            
+            const filteredProducts = inventory.filter(item => 
+                item.name.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>No Products Found</h3>
+                        <p>Try a different search term or add new products to your inventory.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            productsGrid.innerHTML = '';
+            
+            filteredProducts.forEach(item => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Check expiry status
+                const today = new Date();
+                const expiryDate = new Date(item.expiryDate);
+                const daysUntilExpiry = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+                
+                let expiryWarning = '';
+                if (daysUntilExpiry < 0) {
+                    expiryWarning = `<div class="expiry-warning"><i class="fas fa-exclamation-triangle"></i> Expired</div>`;
+                } else if (daysUntilExpiry <= settings.expiryWarningDays) {
+                    expiryWarning = `<div class="expiry-warning"><i class="fas fa-clock"></i> Expires in ${daysUntilExpiry} days</div>`;
+                }
+                
+                // Check stock status
+                let stockClass = 'stock-high';
+                if (item.stock <= 0) {
+                    stockClass = 'stock-low';
+                } else if (item.stock <= settings.lowStockThreshold) {
+                    stockClass = 'stock-medium';
+                }
+                
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h4>${item.name}</h4>
+                    <div class="price">${settings.currency}${item.price.toFixed(2)}</div>
+                    <div class="stock ${stockClass}">Stock: ${item.stock}</div>
+                    ${expiryWarning}
+                `;
+                
+                productCard.addEventListener('click', function() {
+                    addToCart(item);
+                });
+                
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Filter inventory
+        function filterInventory(searchTerm) {
+            const inventoryTableBody = document.getElementById('inventory-table-body');
+            
+            if (searchTerm.trim() === '') {
+                updateInventoryTable();
+                return;
+            }
+            
+            const filteredInventory = inventory.filter(item => 
+                item.name.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            
+            if (filteredInventory.length === 0) {
+                inventoryTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center;">No products found</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            inventoryTableBody.innerHTML = '';
+            
+            filteredInventory.forEach(item => {
+                const row = document.createElement('tr');
+                const status = getProductStatus(item);
+                let statusClass = '';
+                let statusText = '';
+                
+                if (status === 'in-stock') {
+                    statusClass = 'stock-high';
+                    statusText = 'In Stock';
+                } else if (status === 'low-stock') {
+                    statusClass = 'stock-medium';
+                    statusText = 'Low Stock';
+                } else if (status === 'out-of-stock') {
+                    statusClass = 'stock-low';
+                    statusText = 'Out of Stock';
+                } else if (status === 'expired') {
+                    statusClass = 'expiry-expired';
+                    statusText = 'Expired';
+                } else if (status === 'expiring-soon') {
+                    statusClass = 'expiry-warning';
+                    statusText = 'Expiring Soon';
+                }
+                
+                row.innerHTML = `
+                    <td>${item.id}</td>
+                    <td>${item.name}</td>
+                    <td>${item.category}</td>
+                    <td>${settings.currency}${item.price.toFixed(2)}</td>
+                    <td>${item.stock}</td>
+                    <td>${formatDate(new Date(item.expiryDate))}</td>
+                    <td>
+                        <span class="stock-badge ${statusClass}">${statusText}</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-edit" onclick="editProduct(${item.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-delete" onclick="deleteProduct(${item.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                inventoryTableBody.appendChild(row);
+            });
+        }
+
+        // Add product to cart
+        function addToCart(product) {
+            if (product.stock <= 0) {
+                showNotification(`${product.name} is out of stock`, 'error');
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                if (existingItem.quantity >= product.stock) {
+                    showNotification(`Cannot add more ${product.name}. Only ${product.stock} in stock.`, 'warning');
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${product.name} added to cart`, 'success');
+        }
+
+        // Update cart
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const totalElement = document.getElementById('total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No items in cart</p>';
+                totalElement.textContent = `${settings.currency}0.00`;
+                document.getElementById('complete-sale-btn').disabled = true;
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${settings.currency}${item.price.toFixed(2)}</div>
+                        <div class="cart-item-qty">
+                            <button onclick="decrementQuantity(${item.id})">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="incrementQuantity(${item.id})">+</button>
+                        </div>
+                    </div>
+                    <div class="cart-item-total">${settings.currency}${itemTotal.toFixed(2)}</div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            totalElement.textContent = `${settings.currency}${total.toFixed(2)}`;
+            document.getElementById('complete-sale-btn').disabled = false;
+        }
+
+        // Increment quantity
+        function incrementQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            const product = inventory.find(product => product.id === productId);
+            
+            if (item && product && item.quantity < product.stock) {
+                item.quantity += 1;
+                updateCart();
+            } else if (item && product) {
+                showNotification(`Cannot add more ${item.name}. Only ${product.stock} in stock.`, 'warning');
+            }
+        }
+
+        // Decrement quantity
+        function decrementQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            
+            if (item && item.quantity > 1) {
+                item.quantity -= 1;
+                updateCart();
+            }
+        }
+
+        // Clear cart
+        function clearCart() {
+            cart = [];
+            updateCart();
+        }
+
+        // Add product
+        function addProduct() {
+            const name = document.getElementById('product-name').value;
+            const price = parseFloat(document.getElementById('product-price').value);
+            const stock = parseInt(document.getElementById('product-stock').value);
+            const expiryDate = document.getElementById('product-expiry').value;
+            const category = document.getElementById('product-category').value;
+            
+            if (!name || !price || !stock || !category) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const newProduct = {
+                id: Date.now(),
+                name: name,
+                price: price,
+                stock: stock,
+                expiryDate: expiryDate,
+                category: category
+            };
+            
+            inventory.push(newProduct);
+            saveToLocalStorage();
+            loadProducts();
+            updateDashboard();
+            
+            // Close modal
+            document.getElementById('add-product-modal').classList.remove('active');
+            
+            // Reset form
+            document.getElementById('add-product-form').reset();
+            
+            showNotification(`${name} added successfully`, 'success');
+            
+            // Save to Firebase
+            db.collection('inventory').add(newProduct)
+                .then((docRef) => {
+                    newProduct.id = docRef.id;
+                    saveToLocalStorage();
+                    loadProducts();
+                })
+                .catch((error) => {
+                    console.error('Error adding product:', error);
+                    showNotification('Error saving product to cloud. Changes saved locally.', 'warning');
+                });
+        }
+
+        // Edit product
+        function editProduct(productId) {
+            const product = inventory.find(item => item.id === productId);
+            
+            if (product) {
+                document.getElementById('product-name').value = product.name;
+                document.getElementById('product-price').value = product.price;
+                document.getElementById('product-stock').value = product.stock;
+                document.getElementById('product-expiry').value = product.expiryDate;
+                document.getElementById('product-category').value = product.category;
+                
+                // Change save button to update
+                document.getElementById('save-product').textContent = 'Update Product';
+                document.getElementById('save-product').onclick = function() {
+                    updateProduct(productId);
+                };
+                
+                document.getElementById('add-product-modal').classList.add('active');
+            }
+        }
+
+        // Update product
+        function updateProduct(productId) {
+            const name = document.getElementById('product-name').value;
+            const price = parseFloat(document.getElementById('product-price').value);
+            const stock = parseInt(document.getElementById('product-stock').value);
+            const expiryDate = document.getElementById('product-expiry').value;
+            const category = document.getElementById('product-category').value;
+            
+            if (!name || !price || !stock || !category) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const productIndex = inventory.findIndex(item => item.id === productId);
+            
+            if (productIndex !== -1) {
+                inventory[productIndex] = {
+                    id: productId,
+                    name: name,
+                    price: price,
+                    stock: stock,
+                    expiryDate: expiryDate,
+                    category: category
+                };
+                
+                saveToLocalStorage();
+                loadProducts();
+                updateDashboard();
+                
+                // Close modal
+                document.getElementById('add-product-modal').classList.remove('active');
+                
+                // Reset form and button
+                document.getElementById('add-product-form').reset();
+                document.getElementById('save-product').textContent = 'Add Product';
+                document.getElementById('save-product').onclick = addProduct;
+                
+                showNotification(`${name} updated successfully`, 'success');
+                
+                // Save to Firebase
+                db.collection('inventory').doc(productId).set(inventory[productIndex])
+                    .then(() => {
+                        console.log('Product updated successfully');
+                    })
+                    .catch((error) => {
+                        console.error('Error updating product:', error);
+                        showNotification('Error saving product to cloud. Changes saved locally.', 'warning');
+                    });
+            }
+        }
+
+        // Delete product
+        function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                inventory = inventory.filter(item => item.id !== productId);
+                saveToLocalStorage();
+                loadProducts();
+                updateDashboard();
+                showNotification('Product deleted successfully', 'success');
+                
+                // Save to Firebase
+                db.collection('inventory').doc(productId).delete()
+                    .then(() => {
+                        console.log('Product deleted successfully');
+                    })
+                    .catch((error) => {
+                        console.error('Error deleting product:', error);
+                        showNotification('Error deleting product from cloud. Changes saved locally.', 'warning');
+                    });
+            }
+        }
+
+        // Get product status
+        function getProductStatus(item) {
+            if (!item.expiryDate) {
+                return item.stock > settings.lowStockThreshold ? 'in-stock' : (item.stock > 0 ? 'low-stock' : 'out-of-stock');
+            }
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); // Set to start of day for accurate comparison
+            const expiry = new Date(item.expiryDate);
+            
+            if (expiry < today) {
+                return 'expired';
+            } else if (item.stock === 0) {
+                return 'out-of-stock';
+            } else {
+                const diffTime = expiry - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays <= settings.expiryWarningDays) {
+                    return 'expiring-soon';
+                } else if (item.stock < settings.lowStockThreshold) {
+                    return 'low-stock';
+                } else {
+                    return 'in-stock';
+                }
+            }
+        }
+
+        // Format date
+        function formatDate(date) {
+            return date.toLocaleDateString();
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const notificationMessage = document.getElementById('notification-message');
+            
+            notificationMessage.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            // Update icon based on type
+            const icon = notification.querySelector('i');
+            icon.className = type === 'success' ? 'fas fa-check-circle' : 
+                           type === 'error' ? 'fas fa-exclamation-circle' : 
+                           type === 'warning' ? 'fas fa-exclamation-triangle' : 
+                           'fas fa-info-circle';
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    // User is signed in, show the app
+                    document.getElementById('login-container').style.display = 'none';
+                    document.getElementById('app-container').style.display = 'flex';
+                    
+                    // Load data from localStorage
+                    loadFromLocalStorage();
+                    
+                    // Initialize the app
+                    initializeApp();
+                } else {
+                    // User is signed out, show the login form
+                    document.getElementById('login-container').style.display = 'flex';
+                    document.getElementById('app-container').style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
